@@ -1,0 +1,5 @@
+import React from 'react';
+import {useState} from 'react';import {useNavigate,Link} from 'react-router-dom';import api from '../api';
+export default function GalleryForm(){const [caption,setCaption]=useState('');const [image,setImage]=useState(null);const [status,setStatus]=useState('');const nav=useNavigate();async function submit(e){e.preventDefault();const data=new FormData();data.append('caption',caption);if(image)data.append('image',image);try{await api.post('/gallery/',data,{headers:{'Content-Type':'multipart/form-data'}});
+nav('/admin?section=gallery');
+}catch{setStatus('Please choose an image and try again.');}}return <section className="admin-form-page"><Link to="/admin" className="back-link">← Back to dashboard</Link><h1>Add gallery photo</h1><form className="admin-edit-form" onSubmit={submit}><label>Photo caption<input value={caption} onChange={e=>setCaption(e.target.value)}/></label><label>Choose photo *<input type="file" accept="image/*" required onChange={e=>setImage(e.target.files[0])}/></label><button className="button button-dark">Upload photo</button>{status&&<p>{status}</p>}</form></section>}

@@ -1,0 +1,4 @@
+import React from 'react';
+import {useEffect,useState} from 'react';import api from '../api';
+const media=(url)=>url?(url.startsWith('http')?url:`http://127.0.0.1:8000${url}`):'';
+export default function Gallery(){const [items,setItems]=useState([]);useEffect(()=>{api.get('/gallery/').then(r=>setItems(r.data.results||r.data)).catch(()=>{});},[]);return <><section className="page-hero"><div className="container"><div className="section-kicker light">MOMENTS & MEMORIES</div><h1>Our <em>gallery</em></h1><p>Snapshots from ASSO's community work and activities.</p></div></section><section className="container content-page"><div className="gallery-grid">{items.map(item=><figure key={item.id}><img src={media(item.image)} alt={item.caption||'ASSO activity'}/><figcaption>{item.caption}</figcaption></figure>)}</div>{!items.length&&<div className="empty-note">Photographs and activity highlights will appear here.</div>}</section></>}
